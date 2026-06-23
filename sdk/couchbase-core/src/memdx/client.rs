@@ -158,7 +158,7 @@ impl Client {
         Self::drain_opaque_map(opaque_map).await;
 
         if on_read_loop_close.send(()).is_err() {
-            error!("{} failed to notify read loop closure", &client_id);
+            info!("{} failed to notify read loop closure", &client_id);
         }
 
         debug!("{client_id} read loop shut down");
